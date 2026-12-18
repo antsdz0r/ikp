@@ -1,0 +1,67 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Common", "Common\Common.vcxproj", "{975735DC-35A6-59FD-92F2-A320FF489946}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Broker", "Broker\Broker.vcxproj", "{7C9539EC-2860-576B-A3DA-2AB53228AECF}"
+	ProjectSection(ProjectDependencies) = postProject
+		{975735DC-35A6-59FD-92F2-A320FF489946} = {975735DC-35A6-59FD-92F2-A320FF489946}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Producer", "Producer\Producer.vcxproj", "{95BF78FE-A60A-550C-988F-CE8620770811}"
+	ProjectSection(ProjectDependencies) = postProject
+		{975735DC-35A6-59FD-92F2-A320FF489946} = {975735DC-35A6-59FD-92F2-A320FF489946}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Consumer", "Consumer\Consumer.vcxproj", "{479F7FFB-51C2-5736-BE57-F7A94B7CF099}"
+	ProjectSection(ProjectDependencies) = postProject
+		{975735DC-35A6-59FD-92F2-A320FF489946} = {975735DC-35A6-59FD-92F2-A320FF489946}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "LoadBalancer", "LoadBalancer\LoadBalancer.vcxproj", "{0351FC8F-778D-563D-B2DE-0412C2266153}"
+	ProjectSection(ProjectDependencies) = postProject
+		{975735DC-35A6-59FD-92F2-A320FF489946} = {975735DC-35A6-59FD-92F2-A320FF489946}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "StressTest", "StressTest\StressTest.vcxproj", "{A8074DA5-D02F-52BB-81BA-6BDF102C35E3}"
+	ProjectSection(ProjectDependencies) = postProject
+		{975735DC-35A6-59FD-92F2-A320FF489946} = {975735DC-35A6-59FD-92F2-A320FF489946}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{975735DC-35A6-59FD-92F2-A320FF489946}.Debug|x64.ActiveCfg = Debug|x64
+		{975735DC-35A6-59FD-92F2-A320FF489946}.Debug|x64.Build.0 = Debug|x64
+		{975735DC-35A6-59FD-92F2-A320FF489946}.Release|x64.ActiveCfg = Release|x64
+		{975735DC-35A6-59FD-92F2-A320FF489946}.Release|x64.Build.0 = Release|x64
+		{7C9539EC-2860-576B-A3DA-2AB53228AECF}.Debug|x64.ActiveCfg = Debug|x64
+		{7C9539EC-2860-576B-A3DA-2AB53228AECF}.Debug|x64.Build.0 = Debug|x64
+		{7C9539EC-2860-576B-A3DA-2AB53228AECF}.Release|x64.ActiveCfg = Release|x64
+		{7C9539EC-2860-576B-A3DA-2AB53228AECF}.Release|x64.Build.0 = Release|x64
+		{95BF78FE-A60A-550C-988F-CE8620770811}.Debug|x64.ActiveCfg = Debug|x64
+		{95BF78FE-A60A-550C-988F-CE8620770811}.Debug|x64.Build.0 = Debug|x64
+		{95BF78FE-A60A-550C-988F-CE8620770811}.Release|x64.ActiveCfg = Release|x64
+		{95BF78FE-A60A-550C-988F-CE8620770811}.Release|x64.Build.0 = Release|x64
+		{479F7FFB-51C2-5736-BE57-F7A94B7CF099}.Debug|x64.ActiveCfg = Debug|x64
+		{479F7FFB-51C2-5736-BE57-F7A94B7CF099}.Debug|x64.Build.0 = Debug|x64
+		{479F7FFB-51C2-5736-BE57-F7A94B7CF099}.Release|x64.ActiveCfg = Release|x64
+		{479F7FFB-51C2-5736-BE57-F7A94B7CF099}.Release|x64.Build.0 = Release|x64
+		{0351FC8F-778D-563D-B2DE-0412C2266153}.Debug|x64.ActiveCfg = Debug|x64
+		{0351FC8F-778D-563D-B2DE-0412C2266153}.Debug|x64.Build.0 = Debug|x64
+		{0351FC8F-778D-563D-B2DE-0412C2266153}.Release|x64.ActiveCfg = Release|x64
+		{0351FC8F-778D-563D-B2DE-0412C2266153}.Release|x64.Build.0 = Release|x64
+		{A8074DA5-D02F-52BB-81BA-6BDF102C35E3}.Debug|x64.ActiveCfg = Debug|x64
+		{A8074DA5-D02F-52BB-81BA-6BDF102C35E3}.Debug|x64.Build.0 = Debug|x64
+		{A8074DA5-D02F-52BB-81BA-6BDF102C35E3}.Release|x64.ActiveCfg = Release|x64
+		{A8074DA5-D02F-52BB-81BA-6BDF102C35E3}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

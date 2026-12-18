@@ -1,0 +1,14 @@
+.vs/
+x64/
+Debug/
+Release/
+*.user
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.lib
+*.log
+*.tlog
+*.idb
+Claude outputs/
