@@ -12,3 +12,4 @@ Release/
 *.tlog
 *.idb
 Claude outputs/
+build/
