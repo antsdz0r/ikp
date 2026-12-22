@@ -93,5 +93,10 @@ SOCKET connect_to_broker(uint16_t port)
         closesocket(s);
         return INVALID_SOCKET;
     }
+
+    /* Iskljuci Nagle: klijenti salju male poruke jednu za drugom (npr. ACK pa RECEIVE),
+     * a sa Nagle-om druga ceka potvrdu prve (delayed ACK i do 200 ms). */
+    BOOL nodelay = TRUE;
+    setsockopt(s, IPPROTO_TCP, TCP_NODELAY, (const char*)&nodelay, sizeof(nodelay));
     return s;
 }
