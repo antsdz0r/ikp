@@ -89,11 +89,15 @@ ponavljaj:
 ```
 connect(27018)
 ponavljaj:
-    CONSUMER_STATUS  ->  lista (id, received, is_waiting)
-    izaberi sledećeg consumera sa is_waiting = 1 (Round Robin)
-    ASSIGN(consumer_id = izabrani)  ->  MSG_ASSIGN ili MSG_ERROR
-    Sleep(50)
+    QUEUE_STATUS     ->  broj poruka u redu
+    CONSUMER_STATUS  ->  lista (id, received, is_waiting), sortirana po ID-u
+    za svakog consumera sa is_waiting = 1, krenuvši od prvog posle
+    poslednjeg izabranog (Round Robin), dok ima poruka u redu:
+        ASSIGN(consumer_id)  ->  MSG_ASSIGN ili MSG_ERROR
+    ako u ovom krugu nije dodeljeno ništa:
+        Sleep(50) ako je red prazan, Sleep(1) ako poruka ima ali niko ne čeka
 ```
+LB spava samo kad nema posla. Sa pauzom posle svake dodele, 10.000 poruka bi trajalo više minuta.
 
 ## Dogovorena pravila
 

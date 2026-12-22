@@ -327,6 +327,11 @@ static DWORD WINAPI accept_thread(LPVOID param)
             closesocket(s);
             continue;
         }
+        /* Iskljuci Nagle i na strani Brokera (isto kao connect_to_broker kod klijenata):
+         * odgovori su male poruke i treba da odu odmah. */
+        BOOL nodelay = TRUE;
+        setsockopt(s, IPPROTO_TCP, TCP_NODELAY, (const char*)&nodelay, sizeof(nodelay));
+
         ctx->sock = s;
         ctx->role = l->role;
         ctx->port = ntohs(addr.sin_port);
